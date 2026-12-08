@@ -1,0 +1,3 @@
+# Keep the README badges byte-identical on every platform.
+*.svg text eol=lf
+*.png binary

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="131" height="20" viewBox="0 0 131 20" role="img">
+  <title>type: Agent Skill</title>
+  <rect width="40" height="20" fill="#28212E"/>
+  <rect x="40" width="91" height="20" fill="#382C4B"/>
+  <rect x=".5" y=".5" width="130" height="19" fill="none" stroke="#85738F"/>
+  <rect x="40" y="4" width="2" height="12" fill="#BC9AFF"/>
+  <g fill="#F8F3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">
+    <text x="6" y="14" textLength="28" lengthAdjust="spacing">type</text>
+    <text x="48" y="14" textLength="77" lengthAdjust="spacing">Agent Skill</text>
+  </g>
+</svg>

@@ -51,6 +51,10 @@ class ReleaseGateTest(unittest.TestCase):
         self.mutate("README.md", f"--branch v{VERSION}", "--branch v9.9.9")
         self.assert_fails("README clone tag is 9.9.9")
 
+    def test_readme_badge_mismatch(self):
+        self.mutate(".github/readme/badges/version.svg", f"version: v{VERSION}", "version: v9.9.9")
+        self.assert_fails("README badge is 9.9.9")
+
     def test_changelog_date_mismatch(self):
         self.mutate("CITATION.cff", f"date-released: {RELEASED}", "date-released: 2020-01-01")
         self.assert_fails("date-released must match")

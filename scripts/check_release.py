@@ -31,9 +31,11 @@ def check_versions(root, errors):
         errors.append("CFF cff-version must be 1.2.0")
     version = find(r"^version: (.+)$", cff, "CFF version", errors)
     readme = read(root, "README.md")
+    badge = root / ".github/readme/badges/version.svg"
+    badge_text = badge.read_text(encoding="utf-8") if badge.is_file() else ""
     sources = {
         "SKILL version": find(r"^version: (.+)$", read(root, "SKILL.md"), "SKILL version", errors),
-        "README badge": find(r"badge/version-([\d.]+)-", readme, "README badge", errors),
+        "README badge": find(r"<title>version: v([\d.]+)</title>", badge_text, "README badge", errors),
         "README clone tag": find(r"git clone --branch v([\d.]+) ", readme, "README clone tag", errors),
         "README tree": find(r"YAML frontmatter \(v([\d.]+)\)", readme, "README tree", errors),
     }
@@ -62,7 +64,6 @@ def check_inventory(root, errors):
     count = str(len(rows))
     claims = {
         "README text": (r"are (\d+) de rânduri", "README.md"),
-        "README badge": (r"inventar-(\d+)%20", "README.md"),
         "Lexicon header": (r"Inventar public:\*\* (\d+)", "references/lexicon-subset.md"),
         "Glossary": (r"(\d+) de rânduri", "references/glosar-dmr.md"),
     }
